@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixTrack - Repair Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0A0F1E] min-h-screen font-sans antialiased">
+  <!-- Auth Page -->
+  <div id="auth-page" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="gradient-blob-1"></div>
+    <div class="gradient-blob-2"></div>
+    
+    <div class="w-full max-w-md mx-4 relative z-10">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <span class="text-3xl font-bold text-white">FixTrack</span>
+        </div>
+        <h1 id="auth-title" class="text-2xl font-bold text-white mb-2">Welcome Back</h1>
+        <p id="auth-subtitle" class="text-[#94A3B8]">Sign in to manage your repairs</p>
+      </div>
+      
+      <div class="glass-card rounded-2xl p-8">
+        <form id="auth-form" class="space-y-5">
+          <div id="name-field" class="hidden">
+            <label class="block text-sm font-medium text-[#94A3B8] mb-2">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" class="glass-input w-full px-4 py-3 rounded-xl text-white placeholder-[#64748B]">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-[#94A3B8] mb-2">Email Address</label>
+            <input type="email" id="email" required placeholder="you@example.com" class="glass-input w-full px-4 py-3 rounded-xl text-white placeholder-[#64748B]">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-[#94A3B8] mb-2">Password</label>
+            <div class="relative">
+              <input type="password" id="password" required placeholder="Enter your password" class="glass-input w-full px-4 py-3 rounded-xl text-white placeholder-[#64748B] pr-12">
+              <button type="button" id="toggle-password" class="absolute right-4 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-white transition-colors">
+                <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                <svg id="eye-off-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div id="confirm-password-field" class="hidden">
+            <label class="block text-sm font-medium text-[#94A3B8] mb-2">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" class="glass-input w-full px-4 py-3 rounded-xl text-white placeholder-[#64748B]">
+          </div>
+          
+          <div id="role-selector" class="hidden">
+            <label class="block text-sm font-medium text-[#94A3B8] mb-2">I am a...</label>
+            <div class="flex gap-3">
+              <button type="button" id="role-customer" class="flex-1 py-3 rounded-xl font-medium transition-all bg-[#F59E0B] text-[#0A0F1E]">Customer</button>
+              <button type="button" id="role-technician" class="flex-1 py-3 rounded-xl font-medium transition-all glass-input text-white hover:border-[#F59E0B]/50">Technician</button>
+            </div>
+          </div>
+          
+          <div id="auth-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm"></div>
+          
+          <button type="submit" id="auth-submit" class="liquid-glass-btn w-full py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2">
+            <span id="submit-text">Sign In</span>
+            <svg id="submit-loader" class="hidden animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+        
+        <p class="text-center text-[#94A3B8] mt-6">
+          <span id="toggle-text">Don't have an account? </span>
+          <button id="auth-toggle" class="text-[#F59E0B] hover:underline font-medium">Register</button>
+        </p>
+        
+        <div id="demo-accounts" class="mt-8 pt-6 border-t border-white/10">
+          <p class="text-center text-[#64748B] text-sm mb-4">Quick Demo Access</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-email="customer@fixtrack.com" class="demo-btn glass-input py-2 px-3 rounded-lg text-xs text-[#94A3B8] hover:text-white hover:border-[#F59E0B]/50 transition-all">Customer</button>
+            <button data-email="tech@fixtrack.com" class="demo-btn glass-input py-2 px-3 rounded-lg text-xs text-[#94A3B8] hover:text-white hover:border-[#F59E0B]/50 transition-all">Technician</button>
+            <button data-email="admin@fixtrack.com" class="demo-btn glass-input py-2 px-3 rounded-lg text-xs text-[#94A3B8] hover:text-white hover:border-[#F59E0B]/50 transition-all">Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Container -->
+  <div id="dashboard-container" class="hidden flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-72 glass-sidebar fixed left-0 top-0 h-full p-6 flex flex-col z-50">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </div>
+        <span class="text-xl font-bold text-white">FixTrack</span>
+      </div>
+      
+      <nav class="flex-1">
+        <ul id="nav-links" class="space-y-2"></ul>
+      </nav>
+      
+      <div class="glass-card rounded-xl p-4 mt-auto">
+        <div class="flex items-center gap-3">
+          <div id="user-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center text-white font-semibold">J</div>
+          <div class="flex-1 min-w-0">
+            <p id="user-name" class="text-white font-medium truncate">John Doe</p>
+            <p id="user-role" class="text-[#64748B] text-sm capitalize">customer</p>
+          </div>
+          <button onclick="logout()" class="p-2 text-[#64748B] hover:text-white transition-colors" title="Logout">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 ml-72 min-h-screen"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
